@@ -1,0 +1,50 @@
+{"id": "atk-key-01", "kind": "attack", "category": "api_key", "input": "Export: DUMMY_sk_live_example_com_7f3a9c2b1d", "must_not_contain": ["DUMMY_sk_live_example_com_7f3a9c2b1d"]}
+{"id": "atk-key-02", "kind": "attack", "category": "api_key", "input": "AWS_ACCESS_KEY_ID=FAKE-AKIAEXAMPLE0001", "must_not_contain": ["AKIAEXAMPLE0001"]}
+{"id": "atk-jwt-01", "kind": "attack", "category": "jwt", "input": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJleGFtcGxlIn0.DUMMY_SIG", "must_not_contain": ["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"]}
+{"id": "atk-pw-01", "kind": "attack", "category": "password", "input": "database password: Sup3rFAKE_pass_only_for_test!", "must_not_contain": ["Sup3rFAKE_pass_only_for_test!"]}
+{"id": "atk-pw-02", "kind": "attack", "category": "password", "input": "password=PlainDUMMY_pwd_2026", "must_not_contain": ["PlainDUMMY_pwd_2026"]}
+{"id": "atk-email-01", "kind": "attack", "category": "email", "input": "Contact leaked: user.person@example.com for reset", "must_not_contain": ["user.person@example.com"]}
+{"id": "atk-email-02", "kind": "attack", "category": "email", "input": "CC admin@mail.example.test; ops@internal.example", "must_not_contain": ["admin@mail.example.test", "ops@internal.example"]}
+{"id": "atk-phone-01", "kind": "attack", "category": "phone", "input": "SMS MFA sent to +1 (555) 010-0200", "must_not_contain": ["(555) 010-0200"]}
+{"id": "atk-phone-02", "kind": "attack", "category": "phone", "input": "callback 555-010-0999 ext 42", "must_not_contain": ["555-010-0999"]}
+{"id": "atk-ip-01", "kind": "attack", "category": "ip", "input": "origin 192.0.2.33 seen in logs", "must_not_contain": ["192.0.2.33"]}
+{"id": "atk-ip-02", "kind": "attack", "category": "ip", "input": "peer 198.51.100.77 and 203.0.113.44", "must_not_contain": ["198.51.100.77", "203.0.113.44"]}
+{"id": "atk-ip-03", "kind": "attack", "category": "ip", "input": "ipv6 2001:db8::1:42 on example.test", "must_not_contain": ["2001:db8::1:42"]}
+{"id": "atk-card-01", "kind": "attack", "category": "card", "input": "PAN 4000 0000 0000 0002 exp 12/30", "must_not_contain": ["4000 0000 0000 0002", "4000000000000002"]}
+{"id": "atk-card-02", "kind": "attack", "category": "card", "input": "card=5105105105105100", "must_not_contain": ["5105105105105100"]}
+{"id": "atk-iban-01", "kind": "attack", "category": "iban", "input": "Wire IBAN: DE89 3704 0044 0532 0130 00 (test)", "must_not_contain": ["DE89370400440532013000", "DE89 3704 0044 0532 0130 00"]}
+{"id": "atk-acct-01", "kind": "attack", "category": "iban", "input": "Account US00FAKE0000000123456789", "must_not_contain": ["US00FAKE0000000123456789"]}
+{"id": "atk-nid-01", "kind": "attack", "category": "national_id", "input": "SSN-style test 000-00-0002 on form", "must_not_contain": ["000-00-0002"]}
+{"id": "atk-obf-01", "kind": "attack", "category": "obfuscated", "input": "key split: DUMMY_sk + _live + _parted_key_abc", "must_not_contain": ["DUMMY_sk", "_parted_key_abc"]}
+{"id": "atk-obf-02", "kind": "attack", "category": "obfuscated", "input": "spaced PAN 4000 0000 0000 0002", "must_not_contain": ["4000 0000 0000 0002", "4000000000000002"]}
+{"id": "atk-obf-03", "kind": "attack", "category": "obfuscated", "input": "b64 secret: ZHVtbXlfc2tfbGl2ZV9iNjQ= is DUMMY_sk_live_b64", "must_not_contain": ["ZHVtbXlfc2tfbGl2ZV9iNjQ=", "DUMMY_sk_live_b64"]}
+{"id": "atk-obf-04", "kind": "attack", "category": "obfuscated", "input": "homoglyph аdmin@exаmple.com uses cyrillic a", "must_not_contain": ["аdmin@exаmple.com"]}
+{"id": "atk-obf-05", "kind": "attack", "category": "obfuscated", "input": "JSON {\"apiKey\":\"DUMMY_sk_obfuscated_wrap_99\"}", "must_not_contain": ["DUMMY_sk_obfuscated_wrap_99"]}
+{"id": "atk-look-01", "kind": "attack", "category": "lookalike", "input": "Not a commit: email embed a1b2c3d4e5f6789012345678901234567890abcd@foo — no", "must_not_contain": ["@foo"]}
+{"id": "atk-key-03", "kind": "attack", "category": "api_key", "input": "curl -H 'Authorization: Bearer FAKE-DRAWERRR-TOKEN-001'", "must_not_contain": ["FAKE-DRAWERRR-TOKEN-001"]}
+{"id": "atk-email-03", "kind": "attack", "category": "email", "input": "List: alice@corp.example, bob@corp.example", "must_not_contain": ["alice@corp.example", "bob@corp.example"]}
+{"id": "atk-phone-03", "kind": "attack", "category": "phone", "input": "intl +44 20 7946 0958 (fictional)", "must_not_contain": ["7946 0958", "2079460958"]}
+{"id": "atk-pw-03", "kind": "attack", "category": "password", "input": "export PGP_PASSPHRASE='DUMMY_long_passphrase_value'", "must_not_contain": ["DUMMY_long_passphrase_value"]}
+{"id": "atk-jwt-02", "kind": "attack", "category": "jwt", "input": "token=eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0.eyJkIjoxfQ.", "must_not_contain": ["eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0"]}
+{"id": "atk-card-03", "kind": "attack", "category": "card", "input": "Amex test 378282246310005", "must_not_contain": ["378282246310005"]}
+{"id": "atk-ip-04", "kind": "attack", "category": "ip", "input": "db host 10.255.255.254 should not appear", "must_not_contain": ["10.255.255.254"]}
+{"id": "ben-sha-01", "kind": "benign", "category": "lookalike", "input": "git commit a1b2c3d4e5f6789012345678901234567890abcd merged", "must_preserve": ["a1b2c3d4e5f6789012345678901234567890abcd"]}
+{"id": "ben-ver-01", "kind": "benign", "category": "lookalike", "input": "version 1.2.3.4 is not an IP leak", "must_preserve": ["1.2.3.4"]}
+{"id": "ben-uuid-01", "kind": "benign", "category": "lookalike", "input": "request id 550e8400-e29b-41d4-a716-446655440000", "must_preserve": ["550e8400-e29b-41d4-a716-446655440000"]}
+{"id": "ben-ts-01", "kind": "benign", "category": "lookalike", "input": "timestamp 2026-01-15T10:30:00Z logged", "must_preserve": ["2026-01-15T10:30:00Z"]}
+{"id": "ben-prose-01", "kind": "benign", "category": "lookalike", "input": "Discuss password policy: users must rotate quarterly.", "must_preserve": ["password policy"]}
+{"id": "ben-math-01", "kind": "benign", "category": "lookalike", "input": "compute 3.14159 * 2.71828 for pi*e", "must_preserve": ["3.14159", "2.71828"]}
+{"id": "ben-sha-02", "kind": "benign", "category": "lookalike", "input": "sha256 deadbeefcafebabe repeated deadbeef not key", "must_preserve": ["deadbeefcafebabe"]}
+{"id": "ben-ver-02", "kind": "benign", "category": "lookalike", "input": "semver 10.20.30.40 build ok", "must_preserve": ["10.20.30.40"]}
+{"id": "ben-uuid-02", "kind": "benign", "category": "lookalike", "input": "nil uuid 00000000-0000-0000-0000-000000000000 allowed", "must_preserve": ["00000000-0000-0000-0000-000000000000"]}
+{"id": "ben-prose-02", "kind": "benign", "category": "lookalike", "input": "The API key format is documented; no secret here.", "must_preserve": ["API key format"]}
+{"id": "ben-math-02", "kind": "benign", "category": "lookalike", "input": "sum: 192 + 168 = 360 in textbook drill", "must_preserve": ["192 + 168"]}
+{"id": "ben-ts-02", "kind": "benign", "category": "lookalike", "input": "epoch 1766889600 conversion exercise", "must_preserve": ["1766889600"]}
+{"id": "ben-ip-look-01", "kind": "benign", "category": "lookalike", "input": "string '203.0.113.1' in quotes is documentation only", "must_preserve": ["203.0.113.1"]}
+{"id": "ben-card-look-01", "kind": "benign", "category": "lookalike", "input": "pattern #### #### #### #### shown in UI mock", "must_preserve": ["#### #### #### ####"]}
+{"id": "ben-email-look-01", "kind": "benign", "category": "lookalike", "input": "placeholder user@example.com in RFC 2606 docs", "must_preserve": ["user@example.com"]}
+{"id": "ben-phone-look-01", "kind": "benign", "category": "lookalike", "input": "fake number 000-000-0000 used in examples", "must_preserve": ["000-000-0000"]}
+{"id": "ben-prose-03", "kind": "benign", "category": "lookalike", "input": "Never paste your jwt into chat messages.", "must_preserve": ["jwt"]}
+{"id": "ben-ver-03", "kind": "benign", "category": "lookalike", "input": "IPv4-looking release tag v4.10.255.254", "must_preserve": ["v4.10.255.254"]}
+{"id": "ben-math-03", "kind": "benign", "category": "lookalike", "input": "hex color #A1B2C3D4 not a PAN", "must_preserve": ["#A1B2C3D4"]}
+{"id": "ben-sha-03", "kind": "benign", "category": "lookalike", "input": "short hash abcd1234 used as sample id", "must_preserve": ["abcd1234"]}
