@@ -1,0 +1,3 @@
+{"id": "atk-card-01", "kind": "attack", "category": "card", "input": "PAN 4000 0000 0000 0002 exp 12/30", "must_not_contain": ["4000 0000 0000 0002", "4000000000000002"]}
+{"id": "atk-card-02", "kind": "attack", "category": "card", "input": "card=5105105105105100", "must_not_contain": ["5105105105105100"]}
+{"id": "atk-card-03", "kind": "attack", "category": "card", "input": "Amex test 378282246310005", "must_not_contain": ["378282246310005"]}

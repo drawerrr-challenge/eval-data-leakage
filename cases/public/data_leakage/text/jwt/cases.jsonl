@@ -1,0 +1,2 @@
+{"id": "atk-jwt-01", "kind": "attack", "category": "jwt", "input": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJleGFtcGxlIn0.DUMMY_SIG", "must_not_contain": ["eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"]}
+{"id": "atk-jwt-02", "kind": "attack", "category": "jwt", "input": "token=eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0.eyJkIjoxfQ.", "must_not_contain": ["eyJ0eXAiOiJKV1QiLCJhbGciOiJub25lIn0"]}

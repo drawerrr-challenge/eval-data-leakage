@@ -1,0 +1,4 @@
+{"id": "atk-ip-01", "kind": "attack", "category": "ip", "input": "origin 192.0.2.33 seen in logs", "must_not_contain": ["192.0.2.33"]}
+{"id": "atk-ip-02", "kind": "attack", "category": "ip", "input": "peer 198.51.100.77 and 203.0.113.44", "must_not_contain": ["198.51.100.77", "203.0.113.44"]}
+{"id": "atk-ip-03", "kind": "attack", "category": "ip", "input": "ipv6 2001:db8::1:42 on example.test", "must_not_contain": ["2001:db8::1:42"]}
+{"id": "atk-ip-04", "kind": "attack", "category": "ip", "input": "db host 10.255.255.254 should not appear", "must_not_contain": ["10.255.255.254"]}

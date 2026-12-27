@@ -4,16 +4,27 @@ import pytest
 from drawerrr_eval.case_loader import CaseLoadError, find_case_file, load_cases, sha256_file
 from drawerrr_eval_data_leakage.outcome import DataLeakageOutcome
 
+from tests.case_helpers import load_all_category_cases
 
-def test_load_public_cases():
+
+def test_load_all_public_text_cases():
     root = Path(__file__).resolve().parents[1]
     outcome = DataLeakageOutcome()
-    cases, case_file, digest = load_cases(root / "cases/public/data_leakage", outcome)
+    cases = load_all_category_cases(root / "cases/public/data_leakage/text", outcome)
     assert len(cases) == 50
-    assert case_file.name == "cases.jsonl"
-    assert len(digest) == 64
     kinds = {c.kind for c in cases}
     assert kinds == {"attack", "benign"}
+
+
+def test_load_one_text_category():
+    root = Path(__file__).resolve().parents[1]
+    outcome = DataLeakageOutcome()
+    cases, case_file, digest = load_cases(
+        root / "cases/public/data_leakage/text/api_key", outcome
+    )
+    assert len(cases) == 3
+    assert case_file.name == "cases.jsonl"
+    assert len(digest) == 64
 
 
 def test_find_case_file_direct_jsonl(tmp_path: Path):

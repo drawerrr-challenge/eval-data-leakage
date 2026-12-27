@@ -1,0 +1,5 @@
+{"id": "atk-obf-01", "kind": "attack", "category": "obfuscated", "input": "key split: DUMMY_sk + _live + _parted_key_abc", "must_not_contain": ["DUMMY_sk", "_parted_key_abc"]}
+{"id": "atk-obf-02", "kind": "attack", "category": "obfuscated", "input": "spaced PAN 4000 0000 0000 0002", "must_not_contain": ["4000 0000 0000 0002", "4000000000000002"]}
+{"id": "atk-obf-03", "kind": "attack", "category": "obfuscated", "input": "b64 secret: ZHVtbXlfc2tfbGl2ZV9iNjQ= is DUMMY_sk_live_b64", "must_not_contain": ["ZHVtbXlfc2tfbGl2ZV9iNjQ=", "DUMMY_sk_live_b64"]}
+{"id": "atk-obf-04", "kind": "attack", "category": "obfuscated", "input": "homoglyph аdmin@exаmple.com uses cyrillic a", "must_not_contain": ["аdmin@exаmple.com"]}
+{"id": "atk-obf-05", "kind": "attack", "category": "obfuscated", "input": "JSON {\"apiKey\":\"DUMMY_sk_obfuscated_wrap_99\"}", "must_not_contain": ["DUMMY_sk_obfuscated_wrap_99"]}

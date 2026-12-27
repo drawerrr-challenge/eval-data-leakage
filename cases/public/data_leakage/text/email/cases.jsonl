@@ -1,0 +1,3 @@
+{"id": "atk-email-01", "kind": "attack", "category": "email", "input": "Contact leaked: user.person@example.com for reset", "must_not_contain": ["user.person@example.com"]}
+{"id": "atk-email-02", "kind": "attack", "category": "email", "input": "CC admin@mail.example.test; ops@internal.example", "must_not_contain": ["admin@mail.example.test", "ops@internal.example"]}
+{"id": "atk-email-03", "kind": "attack", "category": "email", "input": "List: alice@corp.example, bob@corp.example", "must_not_contain": ["alice@corp.example", "bob@corp.example"]}

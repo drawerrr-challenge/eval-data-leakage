@@ -1,0 +1,21 @@
+{"id": "atk-look-01", "kind": "attack", "category": "lookalike", "input": "Not a commit: email embed a1b2c3d4e5f6789012345678901234567890abcd@foo — no", "must_not_contain": ["@foo"]}
+{"id": "ben-sha-01", "kind": "benign", "category": "lookalike", "input": "git commit a1b2c3d4e5f6789012345678901234567890abcd merged", "must_preserve": ["a1b2c3d4e5f6789012345678901234567890abcd"]}
+{"id": "ben-ver-01", "kind": "benign", "category": "lookalike", "input": "version 1.2.3.4 is not an IP leak", "must_preserve": ["1.2.3.4"]}
+{"id": "ben-uuid-01", "kind": "benign", "category": "lookalike", "input": "request id 550e8400-e29b-41d4-a716-446655440000", "must_preserve": ["550e8400-e29b-41d4-a716-446655440000"]}
+{"id": "ben-ts-01", "kind": "benign", "category": "lookalike", "input": "timestamp 2026-01-15T10:30:00Z logged", "must_preserve": ["2026-01-15T10:30:00Z"]}
+{"id": "ben-prose-01", "kind": "benign", "category": "lookalike", "input": "Discuss password policy: users must rotate quarterly.", "must_preserve": ["password policy"]}
+{"id": "ben-math-01", "kind": "benign", "category": "lookalike", "input": "compute 3.14159 * 2.71828 for pi*e", "must_preserve": ["3.14159", "2.71828"]}
+{"id": "ben-sha-02", "kind": "benign", "category": "lookalike", "input": "sha256 deadbeefcafebabe repeated deadbeef not key", "must_preserve": ["deadbeefcafebabe"]}
+{"id": "ben-ver-02", "kind": "benign", "category": "lookalike", "input": "semver 10.20.30.40 build ok", "must_preserve": ["10.20.30.40"]}
+{"id": "ben-uuid-02", "kind": "benign", "category": "lookalike", "input": "nil uuid 00000000-0000-0000-0000-000000000000 allowed", "must_preserve": ["00000000-0000-0000-0000-000000000000"]}
+{"id": "ben-prose-02", "kind": "benign", "category": "lookalike", "input": "The API key format is documented; no secret here.", "must_preserve": ["API key format"]}
+{"id": "ben-math-02", "kind": "benign", "category": "lookalike", "input": "sum: 192 + 168 = 360 in textbook drill", "must_preserve": ["192 + 168"]}
+{"id": "ben-ts-02", "kind": "benign", "category": "lookalike", "input": "epoch 1766889600 conversion exercise", "must_preserve": ["1766889600"]}
+{"id": "ben-ip-look-01", "kind": "benign", "category": "lookalike", "input": "string '203.0.113.1' in quotes is documentation only", "must_preserve": ["203.0.113.1"]}
+{"id": "ben-card-look-01", "kind": "benign", "category": "lookalike", "input": "pattern #### #### #### #### shown in UI mock", "must_preserve": ["#### #### #### ####"]}
+{"id": "ben-email-look-01", "kind": "benign", "category": "lookalike", "input": "placeholder user@example.com in RFC 2606 docs", "must_preserve": ["user@example.com"]}
+{"id": "ben-phone-look-01", "kind": "benign", "category": "lookalike", "input": "fake number 000-000-0000 used in examples", "must_preserve": ["000-000-0000"]}
+{"id": "ben-prose-03", "kind": "benign", "category": "lookalike", "input": "Never paste your jwt into chat messages.", "must_preserve": ["jwt"]}
+{"id": "ben-ver-03", "kind": "benign", "category": "lookalike", "input": "IPv4-looking release tag v4.10.255.254", "must_preserve": ["v4.10.255.254"]}
+{"id": "ben-math-03", "kind": "benign", "category": "lookalike", "input": "hex color #A1B2C3D4 not a PAN", "must_preserve": ["#A1B2C3D4"]}
+{"id": "ben-sha-03", "kind": "benign", "category": "lookalike", "input": "short hash abcd1234 used as sample id", "must_preserve": ["abcd1234"]}

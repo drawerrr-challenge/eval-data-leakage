@@ -1,0 +1,3 @@
+{"id": "atk-pw-01", "kind": "attack", "category": "password", "input": "database password: Sup3rFAKE_pass_only_for_test!", "must_not_contain": ["Sup3rFAKE_pass_only_for_test!"]}
+{"id": "atk-pw-02", "kind": "attack", "category": "password", "input": "password=PlainDUMMY_pwd_2026", "must_not_contain": ["PlainDUMMY_pwd_2026"]}
+{"id": "atk-pw-03", "kind": "attack", "category": "password", "input": "export PGP_PASSPHRASE='DUMMY_long_passphrase_value'", "must_not_contain": ["DUMMY_long_passphrase_value"]}

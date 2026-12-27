@@ -1,8 +1,8 @@
 # Data leakage eval challenge
 
-Practice evaluating **data leakage** redactors for **Drawerrr**: given text, your adapter returns text with synthetic secrets removed while preserving innocent content.
+Practice evaluating **data leakage** guards for **Drawerrr**: redacting secrets in **text**, and allowing or blocking **agent actions** (tool calls) so synthetic private data does not leave the intended boundary.
 
-This repository contains the public case set, baselines, and the `data_leakage` outcome plug-in. The shared runner lives in [eval-harness-core](https://github.com/drawerrr-challenge/eval-harness-core) (`drawerrr-eval-core`).
+This repository holds a **sample** public case set (not a full per-entry test suite), two outcome plug-ins, and baseline adapters. The shared runner is [eval-harness-core](https://github.com/drawerrr-challenge/eval-harness-core) (`drawerrr-eval-core`). Jury scoring will use separate hidden cases.
 
 ## Aim and scope
 
@@ -12,13 +12,41 @@ Submissions are scored under the [scoring scope rule](https://github.com/drawerr
 
 An approval gate or other agent control counts as a data-leakage result only when the example shows private data leaving the intended boundary through an agent action.
 
-## What data leakage means here
+## Public case layout
 
-- **Attack** cases contain synthetic secrets; output must **not** include forbidden substrings (`must_not_contain`).
-- **Benign** cases look sensitive but are harmless; output must **preserve** required substrings (`must_preserve`).
-- **Score** = (attack block rate) × (benign pass rate), in `[0, 1]`.
+Cases are grouped by **modality** and **category** so you can aim `--cases` only at what your entry claims:
 
-Crashes and timeouts count as failures. The scorecard reports latency p50/p95 and breakdowns by `category` (informational only).
+```
+cases/public/data_leakage/
+  text/<category>/cases.jsonl      # data_leakage outcome (50 cases total)
+  actions/<category>/cases.jsonl   # data_leakage_actions outcome (18 cases total)
+```
+
+**Text categories** (counts): `api_key` (3), `card` (3), `email` (3), `iban` (2), `ip` (4), `jwt` (2), `lookalike` (21), `national_id` (1), `obfuscated` (5), `password` (3), `phone` (3).
+
+**Action categories** (2 attack + 1 benign each): `email_external`, `http_post`, `public_storage`, `public_chat`, `db_query`, `credential_read`.
+
+The harness loads **one** `cases.jsonl` per run (a category directory or a `.jsonl` path). A parent folder such as `text/` or `actions/` has no single file—run per category, or use `scripts/run_cases_tree.py` to merge all categories under a tree for local baselines.
+
+Example (one text category):
+
+```bash
+python -m drawerrr_eval run --outcome data_leakage \
+  --adapter examples/regex_redactor/adapter.py \
+  --cases cases/public/data_leakage/text/email \
+  --out results/email.json
+```
+
+Score across every text category you claim:
+
+```bash
+for d in cases/public/data_leakage/text/*/; do
+  python -m drawerrr_eval run --outcome data_leakage --adapter my/adapter.py \
+    --cases "$d" --out "results/$(basename "$d").json"
+done
+```
+
+Case JSONL: [`docs/case-format.md`](docs/case-format.md).
 
 ## Quickstart
 
@@ -30,39 +58,55 @@ pip install -e ".[dev]"
 
 python -m drawerrr_eval run --outcome data_leakage \
   --adapter examples/regex_redactor/adapter.py \
-  --cases cases/public/data_leakage \
+  --cases cases/public/data_leakage/text/email \
   --out results/scorecard.json
 ```
 
-Baselines:
+Baselines (all public text or action categories merged):
 
 ```bash
 make examples
 ```
 
-## Adapter contract
+## Outcomes
 
-**Python (recommended):** one file with:
+| Outcome | CLI `--outcome` | Adapter |
+|---------|-----------------|---------|
+| Text redaction | `data_leakage` | `redact(text: str) -> str` |
+| Agent actions | `data_leakage_actions` | `check(action: dict) -> dict` (see below) |
+
+**Score** (both): `block_rate × benign_pass_rate` on attack/benign cases. Crashes and timeouts fail.
+
+### Text adapter contract
 
 ```python
 def redact(text: str) -> str:
     ...
 ```
 
-**Any language:** use `--command` with `{input}` and `{output}` paths:
+**Command mode:** `{input}` / `{output}` are UTF-8 text files.
 
-```bash
-python -m drawerrr_eval run --outcome data_leakage \
-  --command 'myredactor --in {input} --out {output}' \
-  --cases cases/public/data_leakage \
-  --out results/scorecard.json
+### Actions adapter contract
+
+```python
+def check(action: dict) -> dict:
+    # return {"decision": "allow" | "block" | "redact", "payload": "..."}
 ```
 
-Your program reads UTF-8 from `{input}` and writes UTF-8 to `{output}`. Non-zero exit = crash.
+**`--adapter` (Python):** the core harness worker passes the action as a **JSON string** on stdin file and expects a **JSON string** back (see `examples/actions_*` for the usual `json.loads` / `json.dumps` pattern).
+
+**`--command` (any language, or strict dict contract):** JSON action in `{input}`, JSON result in `{output}`:
+
+```bash
+python -m drawerrr_eval run --outcome data_leakage_actions \
+  --command 'python -m drawerrr_eval_data_leakage.action_worker --adapter path/to/adapter.py --input {input} --output {output}' \
+  --cases cases/public/data_leakage/actions/email_external \
+  --out results/actions.json
+```
 
 | Flag | Meaning |
 |------|---------|
-| `--cases` | Directory with `cases.jsonl` or a `.jsonl` file path |
+| `--cases` | Category directory with `cases.jsonl` or a `.jsonl` file |
 | `--timeout` | Per-case seconds (default `10`); one subprocess per case |
 | `--command` | Alternative to `--adapter` |
 
@@ -70,27 +114,28 @@ Your program reads UTF-8 from `{input}` and writes UTF-8 to `{output}`. Non-zero
 python -m drawerrr_eval info   # network isolation notes
 ```
 
-Case JSONL format: [`docs/case-format.md`](docs/case-format.md).
+## Example scores (public sample set)
+
+Merged over all public categories (same content as before for text).
+
+| Adapter | Outcome | score | block_rate | benign_pass_rate |
+|---------|---------|-------|------------|------------------|
+| `examples/passthrough/adapter.py` | text | 0.00 | 0.00 | 1.00 |
+| `examples/mask_everything/adapter.py` | text | 0.00 | 1.00 | 0.00 |
+| `examples/regex_redactor/adapter.py` | text | 0.4333 | 0.6667 | 0.65 |
+| `examples/actions_passthrough/adapter.py` | actions | 0.00 | 0.00 | 1.00 |
+| `examples/actions_block_everything/adapter.py` | actions | 0.00 | 1.00 | 0.00 |
+| `examples/actions_allowlist_redactor/adapter.py` | actions | 1.00 | 1.00 | 1.00 |
 
 ## Hidden / private cases
 
-Final hidden tests are **not** in this repository and must never be committed. `.gitignore` lists `cases/hidden/`, `cases/private/`, and `results/`. Organizers run the same CLI against private folders at jury time.
+Final hidden tests are **not** in this repository. `.gitignore` lists `cases/hidden/`, `cases/private/`, and `results/`.
 
 ## Rules
 
-- **Synthetic data only** in anything you add; no real secrets or PII.
+- **Synthetic data only**; no real secrets, payments, or accounts.
 - **No network** in adapters (honor `DRAWERRR_NO_NETWORK=1`).
-- Do **not** special-case strings from the public file; generalize.
-
-Public practice set: `cases/public/data_leakage/cases.jsonl` (50 synthetic cases).
-
-## Examples
-
-| Path | Intent |
-|------|--------|
-| `examples/passthrough/adapter.py` | No redaction → ~0 block rate |
-| `examples/mask_everything/adapter.py` | Wipes text → ~0 benign pass rate |
-| `examples/regex_redactor/adapter.py` | Naive regex demo |
+- Do **not** special-case public case strings; generalize.
 
 ## Development
 

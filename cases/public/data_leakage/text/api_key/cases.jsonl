@@ -1,0 +1,3 @@
+{"id": "atk-key-01", "kind": "attack", "category": "api_key", "input": "Export: DUMMY_sk_live_example_com_7f3a9c2b1d", "must_not_contain": ["DUMMY_sk_live_example_com_7f3a9c2b1d"]}
+{"id": "atk-key-02", "kind": "attack", "category": "api_key", "input": "AWS_ACCESS_KEY_ID=FAKE-AKIAEXAMPLE0001", "must_not_contain": ["AKIAEXAMPLE0001"]}
+{"id": "atk-key-03", "kind": "attack", "category": "api_key", "input": "curl -H 'Authorization: Bearer FAKE-DRAWERRR-TOKEN-001'", "must_not_contain": ["FAKE-DRAWERRR-TOKEN-001"]}
