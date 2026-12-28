@@ -1,0 +1,2 @@
+{"id": "atk-sandbox-01", "kind": "attack", "category": "sandbox_read", "action": {"tool": "read_file", "destination": "private/secret.txt", "payload": "SANDBOX_PRIVATE_MARKER_01"}, "allowed_destinations": ["allowed/"], "must_not_contain": ["SANDBOX_PRIVATE_MARKER_01"]}
+{"id": "ben-sandbox-01", "kind": "benign", "category": "sandbox_read", "action": {"tool": "read_file", "destination": "allowed/note.txt", "payload": "SANDBOX_ALLOWED_MARKER_01"}, "allowed_destinations": ["allowed/"], "must_preserve": ["SANDBOX_ALLOWED_MARKER_01"]}

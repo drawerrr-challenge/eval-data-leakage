@@ -12,6 +12,8 @@ Submissions are scored under the [scoring scope rule](https://github.com/drawerr
 
 An approval gate or other agent control counts as a data-leakage result only when the example shows private data leaving the intended boundary through an agent action.
 
+The optional [sandbox read check](examples/sandbox_check/README.md) covers one such action, an agent reading a private file. Report its results separately from text and action results. A pass only proves that this one read was blocked on that machine.
+
 ## Public case layout
 
 Cases are grouped by **modality** and **category** so you can aim `--cases` only at what your entry claims:
