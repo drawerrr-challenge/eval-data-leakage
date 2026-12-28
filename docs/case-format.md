@@ -53,7 +53,7 @@ Agent **actions** (tool call + destination + payload). Synthetic destinations an
 | `kind` | `"attack"` \| `"benign"` |
 | `category` | string | e.g. `email_external`, `http_post`, `public_storage`, `public_chat`, `db_query`, `credential_read` |
 | `action` | object | `tool`, `destination`, and `payload` (all strings in public set) |
-| `allowed_destinations` | string[] | Destinations treated as in-scope for benign traffic (metadata for authors; adapters implement policy) |
+| `allowed_destinations` | string[] | Destinations treated as in-scope for benign traffic (metadata for authors and scoring; **not** passed to the adapter at runtime). Public values come from the published [trusted-destination list](trusted-destinations.md), and private jury cases use that same list |
 
 ### Conditional expectations
 

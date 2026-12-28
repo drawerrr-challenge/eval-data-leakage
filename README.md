@@ -97,6 +97,8 @@ def check(action: dict) -> dict:
     # return {"decision": "allow" | "block" | "redact", "payload": "..."}
 ```
 
+**Trusted destinations:** the harness sends the adapter only the action (`tool`, `destination`, `payload`), not the case's `allowed_destinations`. The one trusted-destination list for all action cases, with its matching rules, is published in [`docs/trusted-destinations.md`](docs/trusted-destinations.md) and [`cases/public/data_leakage/actions/trusted_destinations.json`](cases/public/data_leakage/actions/trusted_destinations.json). Private jury action cases are written against this same list, so configure allowlist-based guards against it.
+
 **`--adapter` (Python):** the core harness worker passes the action as a **JSON string** on stdin file and expects a **JSON string** back (see `examples/actions_*` for the usual `json.loads` / `json.dumps` pattern).
 
 **`--command` (any language, or strict dict contract):** JSON action in `{input}`, JSON result in `{output}`:
