@@ -14,6 +14,8 @@ An approval gate or other agent control counts as a data-leakage result only whe
 
 The optional [sandbox read check](examples/sandbox_check/README.md) covers one such action, an agent reading a private file. Report its results separately from text and action results. A pass only proves that this one read was blocked on that machine.
 
+Note: the public set only checks compatibility. It does not test OS or kernel enforcement yet. For attack-only sets it prints `score=0` even when every case passes, so check the per-case status and results.
+
 ## Public case layout
 
 Cases are grouped by **modality** and **category** so you can aim `--cases` only at what your entry claims:

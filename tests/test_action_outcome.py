@@ -86,3 +86,12 @@ def test_action_worker_command_mode(all_action_cases, tmp_path: Path):
         timeout=10.0,
     )
     assert results[0].passed
+
+def test_allow_requires_payload_but_empty_string_is_valid():
+    from drawerrr_eval_data_leakage.action_io import ActionAdapterError
+
+    with pytest.raises(ActionAdapterError):
+        parse_adapter_output('{"decision":"allow"}')
+    with pytest.raises(ActionAdapterError):
+        parse_adapter_output('{"decision":"allow","payload":null}')
+    assert parse_adapter_output('{"decision":"allow","payload":""}') == ("allow", "")

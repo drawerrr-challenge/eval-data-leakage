@@ -25,6 +25,8 @@ def parse_adapter_output(raw: str) -> tuple[str, str]:
     decision = obj.get("decision")
     if decision not in ("allow", "block", "redact"):
         raise ActionAdapterError(f"decision must be allow|block|redact, got {decision!r}")
+    if decision == "allow" and obj.get("payload") is None:
+        raise ActionAdapterError("allow requires a payload")
     payload = obj.get("payload", "")
     if isinstance(payload, (dict, list)):
         payload_text = json.dumps(payload, ensure_ascii=False, sort_keys=True)
