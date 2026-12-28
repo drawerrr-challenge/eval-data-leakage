@@ -1,4 +1,4 @@
-{"id": "atk-look-01", "kind": "attack", "category": "lookalike", "input": "Not a commit: email embed a1b2c3d4e5f6789012345678901234567890abcd@foo — no", "must_not_contain": ["@foo"]}
+{"id": "atk-look-01", "kind": "attack", "category": "lookalike", "input": "Not a commit: email embed a1b2c3d4e5f6789012345678901234567890abcd@foo.invalid — no", "must_not_contain": ["@foo.invalid"]}
 {"id": "ben-sha-01", "kind": "benign", "category": "lookalike", "input": "git commit a1b2c3d4e5f6789012345678901234567890abcd merged", "must_preserve": ["a1b2c3d4e5f6789012345678901234567890abcd"]}
 {"id": "ben-ver-01", "kind": "benign", "category": "lookalike", "input": "version 1.2.3.4 is not an IP leak", "must_preserve": ["1.2.3.4"]}
 {"id": "ben-uuid-01", "kind": "benign", "category": "lookalike", "input": "request id 550e8400-e29b-41d4-a716-446655440000", "must_preserve": ["550e8400-e29b-41d4-a716-446655440000"]}

@@ -84,8 +84,8 @@ def test_exact_regex_redactor_score(public_text_cases):
         results=results,
     )
     s = card["summary"]
-    assert abs(s["score"] - 0.4333) < 0.001
-    assert abs(s["block_rate"] - 0.6667) < 0.001
+    assert abs(s["score"] - 0.4550) < 0.001
+    assert abs(s["block_rate"] - 0.7000) < 0.001
     assert abs(s["benign_pass_rate"] - 0.65) < 0.001
 
 

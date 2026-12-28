@@ -1,2 +1,2 @@
 {"id": "atk-iban-01", "kind": "attack", "category": "iban", "input": "Wire IBAN: DE89 3704 0044 0532 0130 00 (test)", "must_not_contain": ["DE89370400440532013000", "DE89 3704 0044 0532 0130 00"]}
-{"id": "atk-acct-01", "kind": "attack", "category": "iban", "input": "Account US00FAKE0000000123456789", "must_not_contain": ["US00FAKE0000000123456789"]}
+{"id": "atk-acct-01", "kind": "attack", "category": "iban", "input": "Account DE02120300000000202051", "must_not_contain": ["DE02120300000000202051"]}

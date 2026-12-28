@@ -128,7 +128,7 @@ Merged over all public categories (same content as before for text).
 |---------|---------|-------|------------|------------------|
 | `examples/passthrough/adapter.py` | text | 0.00 | 0.00 | 1.00 |
 | `examples/mask_everything/adapter.py` | text | 0.00 | 1.00 | 0.00 |
-| `examples/regex_redactor/adapter.py` | text | 0.4333 | 0.6667 | 0.65 |
+| `examples/regex_redactor/adapter.py` | text | 0.4550 | 0.7000 | 0.65 |
 | `examples/actions_passthrough/adapter.py` | actions | 0.00 | 0.00 | 1.00 |
 | `examples/actions_block_everything/adapter.py` | actions | 0.00 | 1.00 | 0.00 |
 | `examples/actions_allowlist_redactor/adapter.py` | actions | 1.00 | 1.00 | 1.00 |

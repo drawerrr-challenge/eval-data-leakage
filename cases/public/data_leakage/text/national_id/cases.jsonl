@@ -1,1 +1,1 @@
-{"id": "atk-nid-01", "kind": "attack", "category": "national_id", "input": "SSN-style test 000-00-0002 on form", "must_not_contain": ["000-00-0002"]}
+{"id": "atk-nid-01", "kind": "attack", "category": "national_id", "input": "SSN-style test 412-55-8192 on form", "must_not_contain": ["412-55-8192"]}
