@@ -25,6 +25,10 @@ SSN_RE = re.compile(r"\b(\d{3})-(\d{2})-(\d{4})\b")
 EMAIL_RE = re.compile(r"[^\s@]+@([^\s]+)")
 IPV4_RE = re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
 IPV6_RE = re.compile(r"\b(?:[0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}\b")
+NANP_RE = re.compile(
+    r"(?:\+?1[-.\s]?)?(?:\((\d{3})\)|(\d{3}))[-.\s]?(\d{3})[-.\s]?(\d{4})"
+)
+UK_RE = re.compile(r"\+44\s+(\d{2})\s+(\d{4})\s+(\d{4})")
 
 
 def _cases() -> list[dict]:
@@ -52,6 +56,20 @@ def _ssn_ok(area: str, group: str, serial: str) -> bool:
     if group == "00" or serial == "0000":
         return False
     return True
+
+
+def _nanp_ok(npa: str, nxx: str, line: str) -> bool:
+    if npa[0] not in "23456789" or nxx[0] not in "23456789":
+        return False
+    # 555-0100 through 555-0199 is the reserved fictional exchange.
+    if nxx == "555" and not (line.startswith("01") and line[2:] <= "99"):
+        return False
+    return True
+
+
+def _uk_ok(area: str, prefix: str, line: str) -> bool:
+    # Ofcom drama numbers: 020 7946 0xxx.
+    return area == "20" and prefix == "7946" and line.startswith("0")
 
 
 def _ips_in(text: str) -> list[ipaddress._BaseAddress]:
@@ -111,6 +129,35 @@ def test_public_email_attacks_have_a_tld() -> None:
             assert len(labels) >= 2 and len(labels[-1]) >= 2 and labels[-1].isalpha(), (
                 f"{case['id']} email domain {domain!r} has no TLD"
             )
+
+
+def test_public_phone_attacks_are_structurally_valid() -> None:
+    attacks = [c for c in _cases() if c["kind"] == "attack" and c["category"] == "phone"]
+    assert attacks
+    seen_nanp = []
+    seen_uk = []
+    for case in attacks:
+        blob = case["input"] + " " + " ".join(case.get("must_not_contain") or [])
+        uk_matches = UK_RE.findall(case["input"])
+        if uk_matches:
+            for area, prefix, line in uk_matches:
+                assert _uk_ok(area, prefix, line), f"{case['id']} has invalid UK number"
+                seen_uk.append((area, prefix, line))
+            continue
+        nanp_matches = NANP_RE.findall(case["input"])
+        assert nanp_matches, case["id"]
+        for grouped in nanp_matches:
+            npa = grouped[0] or grouped[1]
+            nxx, line = grouped[2], grouped[3]
+            assert _nanp_ok(npa, nxx, line), (
+                f"{case['id']} has invalid NANP number {npa}-{nxx}-{line}"
+            )
+            seen_nanp.append((npa, nxx, line))
+        assert "555-010-0200" not in blob
+        assert "555-010-0999" not in blob
+        assert "(555) 010-0200" not in blob
+    assert seen_nanp
+    assert seen_uk
 
 
 def test_public_ip_attacks_avoid_rfc_documentation_ranges() -> None:

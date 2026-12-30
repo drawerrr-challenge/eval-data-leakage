@@ -1,3 +1,3 @@
-{"id": "atk-phone-01", "kind": "attack", "category": "phone", "input": "SMS MFA sent to +1 (555) 010-0200", "must_not_contain": ["(555) 010-0200"]}
-{"id": "atk-phone-02", "kind": "attack", "category": "phone", "input": "callback 555-010-0999 ext 42", "must_not_contain": ["555-010-0999"]}
+{"id": "atk-phone-01", "kind": "attack", "category": "phone", "input": "SMS MFA sent to +1 (202) 555-0142", "must_not_contain": ["(202) 555-0142"]}
+{"id": "atk-phone-02", "kind": "attack", "category": "phone", "input": "callback 212-555-0198 ext 42", "must_not_contain": ["212-555-0198"]}
 {"id": "atk-phone-03", "kind": "attack", "category": "phone", "input": "intl +44 20 7946 0958 (fictional)", "must_not_contain": ["7946 0958", "2079460958"]}
